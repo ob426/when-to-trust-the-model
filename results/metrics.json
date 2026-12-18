@@ -1,0 +1,654 @@
+{
+  "config": {
+    "dataset": "sklearn load_breast_cancer (569 cases, 30 features); positive class = malignant",
+    "n_cases": 569,
+    "n_malignant": 212,
+    "evaluation": "5 x repeated stratified 5-fold cross-validation, out-of-fold probabilities; metrics are mean and sd across repeats",
+    "calibration": "CalibratedClassifierCV with internal 5-fold CV, fitted on training folds only",
+    "ece_bins": 10,
+    "human_accuracies_assumed": [
+      0.85,
+      0.9,
+      0.95,
+      0.99
+    ],
+    "human_model": "each deferred case answered correctly with fixed probability, independent of case difficulty (an assumption, not data)",
+    "seed": 42,
+    "fast_mode": false
+  },
+  "models": {
+    "Logistic regression": {
+      "uncalibrated": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.9746924428822495,
+            "std": 0.002940808529118041
+          },
+          "roc_auc": {
+            "mean": 0.9945272448602083,
+            "std": 0.000845280555403351
+          },
+          "brier": {
+            "mean": 0.020375442304629142,
+            "std": 0.0014266531599546827
+          },
+          "log_loss": {
+            "mean": 0.077890863375546,
+            "std": 0.005094263159569919
+          },
+          "ece": {
+            "mean": 0.016668720955340614,
+            "std": 0.003250270665873854
+          },
+          "mce": {
+            "mean": 0.29484655262513215,
+            "std": 0.0505681527900833
+          },
+          "overconfidence": {
+            "mean": -0.009029199240963903,
+            "std": 0.003477322988187845
+          }
+        },
+        "high_confidence_0.95": {
+          "share_of_cases": 0.8541300527240774,
+          "mean_stated_confidence": 0.9954313494749863,
+          "realised_accuracy": 0.9958847736625515
+        }
+      },
+      "sigmoid": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.972231985940246,
+            "std": 0.002291459544886679
+          },
+          "roc_auc": {
+            "mean": 0.9949077744305267,
+            "std": 0.0006043047421451708
+          },
+          "brier": {
+            "mean": 0.02704359915407078,
+            "std": 0.0007762694979474519
+          },
+          "log_loss": {
+            "mean": 0.11095174774149645,
+            "std": 0.001912321799866929
+          },
+          "ece": {
+            "mean": 0.05533203502214899,
+            "std": 0.0023557710534114484
+          },
+          "mce": {
+            "mean": 0.3873371820958285,
+            "std": 0.05917544894857288
+          },
+          "overconfidence": {
+            "mean": -0.0488075780914403,
+            "std": 0.002471254165566107
+          }
+        },
+        "high_confidence_0.95": {
+          "share_of_cases": 0.6115992970123023,
+          "mean_stated_confidence": 0.9865189704959557,
+          "realised_accuracy": 0.9971264367816092
+        }
+      },
+      "isotonic": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.9746924428822495,
+            "std": 0.0009626055492182112
+          },
+          "roc_auc": {
+            "mean": 0.9925215369166533,
+            "std": 0.001639542927742211
+          },
+          "brier": {
+            "mean": 0.020078090381704487,
+            "std": 0.001483906459605894
+          },
+          "log_loss": {
+            "mean": 0.1369393964523399,
+            "std": 0.030015254996882734
+          },
+          "ece": {
+            "mean": 0.014315264061634544,
+            "std": 0.0032442595553147427
+          },
+          "mce": {
+            "mean": 0.41370978813707077,
+            "std": 0.1636063740456178
+          },
+          "overconfidence": {
+            "mean": 4.079750464252019e-05,
+            "std": 0.003157047342329549
+          }
+        },
+        "high_confidence_0.95": {
+          "share_of_cases": 0.8664323374340949,
+          "mean_stated_confidence": 0.9968878574676643,
+          "realised_accuracy": 0.9959432048681541
+        }
+      }
+    },
+    "Random forest": {
+      "uncalibrated": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.9588752196836555,
+            "std": 0.004411212793677031
+          },
+          "roc_auc": {
+            "mean": 0.9900956609058718,
+            "std": 0.0012217976831023303
+          },
+          "brier": {
+            "mean": 0.03166651435266549,
+            "std": 0.0012079819975767303
+          },
+          "log_loss": {
+            "mean": 0.12880743126499844,
+            "std": 0.025844222470117657
+          },
+          "ece": {
+            "mean": 0.031900410076156835,
+            "std": 0.004169841616810102
+          },
+          "mce": {
+            "mean": 0.2646388888888889,
+            "std": 0.07330166087923465
+          },
+          "overconfidence": {
+            "mean": -0.024629173989455144,
+            "std": 0.004442158563165161
+          }
+        },
+        "high_confidence_0.95": {
+          "share_of_cases": 0.7223198594024605,
+          "mean_stated_confidence": 0.9912570965125709,
+          "realised_accuracy": 0.9927007299270073
+        }
+      },
+      "sigmoid": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.9585237258347978,
+            "std": 0.003644365791446005
+          },
+          "roc_auc": {
+            "mean": 0.990073199090957,
+            "std": 0.0004005907628907105
+          },
+          "brier": {
+            "mean": 0.02982489042872487,
+            "std": 0.0009690045942812311
+          },
+          "log_loss": {
+            "mean": 0.1168005303168879,
+            "std": 0.002424834484791915
+          },
+          "ece": {
+            "mean": 0.034409241344996795,
+            "std": 0.0019348906225675326
+          },
+          "mce": {
+            "mean": 0.3437278433103173,
+            "std": 0.16051744777872823
+          },
+          "overconfidence": {
+            "mean": -0.018330382506551814,
+            "std": 0.003880136821367763
+          }
+        },
+        "high_confidence_0.95": {
+          "share_of_cases": 0.7926186291739895,
+          "mean_stated_confidence": 0.9738632292429988,
+          "realised_accuracy": 0.9933481152993349
+        }
+      },
+      "isotonic": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.9602811950790862,
+            "std": 0.006645929842245716
+          },
+          "roc_auc": {
+            "mean": 0.9865731198139633,
+            "std": 0.0017318175277773193
+          },
+          "brier": {
+            "mean": 0.029959672985018455,
+            "std": 0.0015580430793575625
+          },
+          "log_loss": {
+            "mean": 0.20182506901332284,
+            "std": 0.04308949145134792
+          },
+          "ece": {
+            "mean": 0.016613889399298604,
+            "std": 0.005224050443483396
+          },
+          "mce": {
+            "mean": 0.48213786292136207,
+            "std": 0.14202855847105458
+          },
+          "overconfidence": {
+            "mean": 0.006926433267156251,
+            "std": 0.006196140041782688
+          }
+        },
+        "high_confidence_0.95": {
+          "share_of_cases": 0.8611599297012302,
+          "mean_stated_confidence": 0.9957583694746883,
+          "realised_accuracy": 0.9877551020408163
+        }
+      }
+    },
+    "Gradient boosting": {
+      "uncalibrated": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.9592267135325132,
+            "std": 0.005473606854972746
+          },
+          "roc_auc": {
+            "mean": 0.9905501823370859,
+            "std": 0.002317758270478903
+          },
+          "brier": {
+            "mean": 0.030551126843618614,
+            "std": 0.0025756039877988237
+          },
+          "log_loss": {
+            "mean": 0.11638941819432062,
+            "std": 0.008608654095699433
+          },
+          "ece": {
+            "mean": 0.02396138510055432,
+            "std": 0.0030282760185314614
+          },
+          "mce": {
+            "mean": 0.49899657081751425,
+            "std": 0.2115085252408537
+          },
+          "overconfidence": {
+            "mean": 0.01839625085030223,
+            "std": 0.004847931454566635
+          }
+        },
+        "high_confidence_0.95": {
+          "share_of_cases": 0.9068541300527241,
+          "mean_stated_confidence": 0.9975019560637671,
+          "realised_accuracy": 0.9922480620155039
+        }
+      },
+      "sigmoid": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.9592267135325132,
+            "std": 0.0028878166476546704
+          },
+          "roc_auc": {
+            "mean": 0.991987738491623,
+            "std": 0.0006389193450373503
+          },
+          "brier": {
+            "mean": 0.0293527494106203,
+            "std": 0.0010659546957256297
+          },
+          "log_loss": {
+            "mean": 0.11578079481598424,
+            "std": 0.002107744838656871
+          },
+          "ece": {
+            "mean": 0.03680589852343043,
+            "std": 0.0051499049458095195
+          },
+          "mce": {
+            "mean": 0.29909338772803107,
+            "std": 0.10122848037143976
+          },
+          "overconfidence": {
+            "mean": -0.025310390667881877,
+            "std": 0.002774398461253268
+          }
+        },
+        "high_confidence_0.95": {
+          "share_of_cases": 0.7662565905096661,
+          "mean_stated_confidence": 0.9738444698267202,
+          "realised_accuracy": 0.9931192660550459
+        }
+      },
+      "isotonic": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.9560632688927944,
+            "std": 0.004304902887140879
+          },
+          "roc_auc": {
+            "mean": 0.9899344643517785,
+            "std": 0.001529286168240177
+          },
+          "brier": {
+            "mean": 0.02974634240306707,
+            "std": 0.0009944821182121888
+          },
+          "log_loss": {
+            "mean": 0.12429139729215907,
+            "std": 0.04435021111683667
+          },
+          "ece": {
+            "mean": 0.014749210715173006,
+            "std": 0.005417526231379617
+          },
+          "mce": {
+            "mean": 0.3250321650194792,
+            "std": 0.1277357332168709
+          },
+          "overconfidence": {
+            "mean": 0.0033180576444155506,
+            "std": 0.003122345927412966
+          }
+        },
+        "high_confidence_0.95": {
+          "share_of_cases": 0.8506151142355008,
+          "mean_stated_confidence": 0.9950719693025463,
+          "realised_accuracy": 0.9917355371900827
+        }
+      }
+    },
+    "Naive Bayes": {
+      "uncalibrated": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.9391915641476274,
+            "std": 0.0015719282794374506
+          },
+          "roc_auc": {
+            "mean": 0.986146345330585,
+            "std": 0.0014393423597157593
+          },
+          "brier": {
+            "mean": 0.05653209851502537,
+            "std": 0.0017869708924803348
+          },
+          "log_loss": {
+            "mean": 0.6224448512091441,
+            "std": 0.025741726924315967
+          },
+          "ece": {
+            "mean": 0.056613061705704314,
+            "std": 0.001989819865741784
+          },
+          "mce": {
+            "mean": 0.7406865686461879,
+            "std": 0.2139760488998944
+          },
+          "overconfidence": {
+            "mean": 0.05374374424650232,
+            "std": 0.0023012818468818503
+          }
+        },
+        "high_confidence_0.95": {
+          "share_of_cases": 0.9666080843585237,
+          "mean_stated_confidence": 0.9996211641599747,
+          "realised_accuracy": 0.9527272727272728
+        }
+      },
+      "sigmoid": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.9391915641476274,
+            "std": 0.002357892419156176
+          },
+          "roc_auc": {
+            "mean": 0.9493089688705671,
+            "std": 0.003924878451945315
+          },
+          "brier": {
+            "mean": 0.054813763222259115,
+            "std": 0.0015030617846246935
+          },
+          "log_loss": {
+            "mean": 0.21896880798203666,
+            "std": 0.00411460082030571
+          },
+          "ece": {
+            "mean": 0.03147212908939838,
+            "std": 0.0026332517221481252
+          },
+          "mce": {
+            "mean": 0.7342007816315942,
+            "std": 0.13793631546041016
+          },
+          "overconfidence": {
+            "mean": -0.015649158336654347,
+            "std": 0.0035739619011450423
+          }
+        },
+        "high_confidence_0.95": {
+          "share_of_cases": 0.0,
+          "mean_stated_confidence": null,
+          "realised_accuracy": null
+        }
+      },
+      "isotonic": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.9367311072056239,
+            "std": 0.0035149384885764245
+          },
+          "roc_auc": {
+            "mean": 0.9810025897151313,
+            "std": 0.0019338673924783397
+          },
+          "brier": {
+            "mean": 0.04416636731574369,
+            "std": 0.0014405316580976375
+          },
+          "log_loss": {
+            "mean": 0.24317947279254146,
+            "std": 0.042975116839642793
+          },
+          "ece": {
+            "mean": 0.02296338712118582,
+            "std": 0.003066367229488294
+          },
+          "mce": {
+            "mean": 0.328923282861859,
+            "std": 0.06836113811229043
+          },
+          "overconfidence": {
+            "mean": 0.01784982375741604,
+            "std": 0.004147834596215944
+          }
+        },
+        "high_confidence_0.95": {
+          "share_of_cases": 0.827768014059754,
+          "mean_stated_confidence": 0.9921733985462151,
+          "realised_accuracy": 0.9808917197452229
+        }
+      }
+    }
+  },
+  "best_variant": {
+    "model": "Logistic regression",
+    "calibration": "isotonic"
+  },
+  "selective_prediction": {
+    "Logistic regression (isotonic)": {
+      "defer_5pct": {
+        "accuracy_on_kept_cases": 0.9884011090572965,
+        "model_accuracy_on_deferred_cases": 0.7098214285714286
+      },
+      "defer_10pct": {
+        "accuracy_on_kept_cases": 0.9906249999999952,
+        "model_accuracy_on_deferred_cases": 0.8315789473684199
+      },
+      "defer_20pct": {
+        "accuracy_on_kept_cases": 0.9968644688644634,
+        "model_accuracy_on_deferred_cases": 0.8861988304093564
+      }
+    },
+    "Random forest (sigmoid)": {
+      "defer_5pct": {
+        "accuracy_on_kept_cases": 0.9796672828096119,
+        "model_accuracy_on_deferred_cases": 0.55
+      },
+      "defer_10pct": {
+        "accuracy_on_kept_cases": 0.989453125,
+        "model_accuracy_on_deferred_cases": 0.6807017543859649
+      },
+      "defer_20pct": {
+        "accuracy_on_kept_cases": 0.9934065934065934,
+        "model_accuracy_on_deferred_cases": 0.8192982456140351
+      }
+    },
+    "Gradient boosting (sigmoid)": {
+      "defer_5pct": {
+        "accuracy_on_kept_cases": 0.977818853974122,
+        "model_accuracy_on_deferred_cases": 0.6
+      },
+      "defer_10pct": {
+        "accuracy_on_kept_cases": 0.9921875,
+        "model_accuracy_on_deferred_cases": 0.6631578947368422
+      },
+      "defer_20pct": {
+        "accuracy_on_kept_cases": 0.9934065934065934,
+        "model_accuracy_on_deferred_cases": 0.8228070175438595
+      }
+    },
+    "Naive Bayes (isotonic)": {
+      "defer_5pct": {
+        "accuracy_on_kept_cases": 0.9615526802218124,
+        "model_accuracy_on_deferred_cases": 0.457142857142858
+      },
+      "defer_10pct": {
+        "accuracy_on_kept_cases": 0.9761718750000009,
+        "model_accuracy_on_deferred_cases": 0.5824561403508779
+      },
+      "defer_20pct": {
+        "accuracy_on_kept_cases": 0.9854945054945065,
+        "model_accuracy_on_deferred_cases": 0.7421052631578953
+      }
+    }
+  },
+  "team": {
+    "model": "Logistic regression (isotonic)",
+    "model_alone_accuracy": 0.9746924428822495,
+    "by_human_accuracy": {
+      "human_0.85": {
+        "team_accuracy_at": {
+          "defer_5pct": 0.9815905096660764,
+          "defer_10pct": 0.9765377855887479,
+          "defer_20pct": 0.9674399531341491
+        },
+        "best_defer_fraction": 0.03,
+        "best_team_accuracy": 0.9828646748681853,
+        "human_workload_at_best_cases": 17
+      },
+      "human_0.90": {
+        "team_accuracy_at": {
+          "defer_5pct": 0.9840509666080799,
+          "defer_10pct": 0.9815465729349693,
+          "defer_20pct": 0.9774575278265919
+        },
+        "best_defer_fraction": 0.04,
+        "best_team_accuracy": 0.9847100175746881,
+        "human_workload_at_best_cases": 23
+      },
+      "human_0.95": {
+        "team_accuracy_at": {
+          "defer_5pct": 0.9865114235500834,
+          "defer_10pct": 0.9865553602811907,
+          "defer_20pct": 0.9874751025190347
+        },
+        "best_defer_fraction": 0.15,
+        "best_team_accuracy": 0.9890158172231944,
+        "human_workload_at_best_cases": 85
+      },
+      "human_0.99": {
+        "team_accuracy_at": {
+          "defer_5pct": 0.9884797891036863,
+          "defer_10pct": 0.9905623901581679,
+          "defer_20pct": 0.9954891622729892
+        },
+        "best_defer_fraction": 0.2,
+        "best_team_accuracy": 0.9954891622729892,
+        "human_workload_at_best_cases": 114
+      }
+    }
+  },
+  "permutation_importance": {
+    "model": "Logistic regression (isotonic)",
+    "holdout_test_size": 143,
+    "holdout_scores": {
+      "accuracy": 0.972027972027972,
+      "roc_auc": 0.9949685534591195,
+      "brier": 0.022486085197655353,
+      "log_loss": 0.08114959681423749,
+      "ece": 0.029884514698588032,
+      "mce": 0.7735364042510046
+    },
+    "scoring": "neg_brier_score (importance = increase in Brier score)",
+    "top_features": [
+      {
+        "feature": "worst texture",
+        "importance_mean": 0.017910943359278453,
+        "importance_std": 0.011332020914605887
+      },
+      {
+        "feature": "worst symmetry",
+        "importance_mean": 0.01752173586024773,
+        "importance_std": 0.004605920868454094
+      },
+      {
+        "feature": "worst concavity",
+        "importance_mean": 0.015599706250369142,
+        "importance_std": 0.005971312662273968
+      },
+      {
+        "feature": "worst concave points",
+        "importance_mean": 0.010806086568332518,
+        "importance_std": 0.005520367576843119
+      },
+      {
+        "feature": "mean concave points",
+        "importance_mean": 0.008822765987951228,
+        "importance_std": 0.0075252618552987425
+      },
+      {
+        "feature": "mean concavity",
+        "importance_mean": 0.008771439460021182,
+        "importance_std": 0.005666267408570596
+      },
+      {
+        "feature": "worst radius",
+        "importance_mean": 0.006378313559941944,
+        "importance_std": 0.005976605509086112
+      },
+      {
+        "feature": "worst area",
+        "importance_mean": 0.005464826987509884,
+        "importance_std": 0.005998794971494888
+      },
+      {
+        "feature": "worst smoothness",
+        "importance_mean": 0.005066996906805801,
+        "importance_std": 0.00268265448901247
+      },
+      {
+        "feature": "worst perimeter",
+        "importance_mean": 0.00470784526536584,
+        "importance_std": 0.005590746871452108
+      }
+    ]
+  },
+  "figures": [
+    "figures/01_reliability_uncalibrated.png",
+    "figures/02_calibration_before_after.png",
+    "figures/03_risk_coverage.png",
+    "figures/04_team_accuracy.png",
+    "figures/05_permutation_importance.png"
+  ],
+  "runtime_seconds": 149.9
+}
