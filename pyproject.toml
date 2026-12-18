@@ -1,0 +1,11 @@
+[project]
+name = "when-to-trust-the-model"
+version = "0.1.0"
+description = "Calibration, uncertainty and human-in-the-loop deferral for a classifier"
+requires-python = ">=3.10"
+license = "MIT"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["slow: end-to-end pipeline run (about a minute)"]
